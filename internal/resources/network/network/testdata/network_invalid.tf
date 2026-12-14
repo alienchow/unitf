@@ -4,7 +4,7 @@ provider "unifi" {
 }
 
 resource "unifi_network" "test_invalid" {
-	site_id = "default"
-	name    = "Test Network"
-	type    = "INVALID_TYPE"
+	site_id    = "default"
+	name       = "Test Network"
+	management = "INVALID_MANAGEMENT"
 }

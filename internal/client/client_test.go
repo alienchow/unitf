@@ -77,7 +77,7 @@ func TestClient_GetNetwork(t *testing.T) {
 		}
 
 		mockResp := client.NetworkDto{
-			Name: "Corporate LAN", Purpose: "corporate",
+			ID: "net-id", Name: "Corporate LAN", Management: "GATEWAY",
 		}
 
 		w.WriteHeader(http.StatusOK)

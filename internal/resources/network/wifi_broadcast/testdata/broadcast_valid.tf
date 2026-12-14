@@ -4,11 +4,16 @@ provider "unifi" {
 }
 
 resource "unifi_wifi_broadcast" "test" {
-	site_id    = "default"
-	name       = "Corporate WiFi"
-	ssid       = "Corporate"
-	network_id = "network-123"
-	security   = "WPA3"
-	passphrase = "supersecretpassword"
-	mode       = "STANDARD"
+	site_id                                 = "default"
+	name                                    = "IoT"
+	type                                    = "IOT_OPTIMIZED"
+	enabled                                 = true
+	network_id                              = "network-123"
+	client_isolation_enabled                = true
+	multicast_to_unicast_conversion_enabled = true
+
+	security_configuration = {
+		type       = "WPA2_PERSONAL"
+		passphrase = "supersecretpassword"
+	}
 }

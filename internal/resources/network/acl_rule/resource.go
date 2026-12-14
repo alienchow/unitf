@@ -26,11 +26,11 @@ type FirewallEndpointModel struct {
 	MatchListID types.String `tfsdk:"match_list_id"`
 }
 
-func mapToEndpointDto(m *FirewallEndpointModel) *client.FirewallEndpointDto {
+func mapToEndpointDto(m *FirewallEndpointModel) *client.AclEndpointDto {
 	if m == nil {
 		return nil
 	}
-	dto := &client.FirewallEndpointDto{}
+	dto := &client.AclEndpointDto{}
 	if !m.ZoneID.IsNull() && !m.ZoneID.IsUnknown() {
 		dto.ZoneID = m.ZoneID.ValueString()
 	}
@@ -52,7 +52,7 @@ func mapToEndpointDto(m *FirewallEndpointModel) *client.FirewallEndpointDto {
 	return dto
 }
 
-func mapToEndpointModel(dto *client.FirewallEndpointDto) *FirewallEndpointModel {
+func mapToEndpointModel(dto *client.AclEndpointDto) *FirewallEndpointModel {
 	if dto == nil {
 		return nil
 	}

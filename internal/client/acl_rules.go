@@ -4,16 +4,25 @@ import (
 	"context"
 )
 
+type AclEndpointDto struct {
+	ZoneID      string `json:"zoneId,omitempty"`
+	NetworkID   string `json:"networkId,omitempty"`
+	Address     string `json:"address,omitempty"`
+	Port        string `json:"port,omitempty"`
+	MACAddress  string `json:"macAddress,omitempty"`
+	MatchListID string `json:"matchListId,omitempty"`
+}
+
 type AclRuleDto struct {
-	ID          string               `json:"id,omitempty"`
-	Name        string               `json:"name"`
-	Enabled     bool                 `json:"enabled"`
-	Action      string               `json:"action"`    // ACCEPT, DROP, REJECT
-	IPVersion   string               `json:"ipVersion"` // IPV4, IPV6, IPV4_AND_IPV6, MAC
-	Protocols   []string             `json:"protocols,omitempty"`
-	Source      *FirewallEndpointDto `json:"source,omitempty"`
-	Destination *FirewallEndpointDto `json:"destination,omitempty"`
-	Logging     bool                 `json:"logging,omitempty"`
+	ID          string          `json:"id,omitempty"`
+	Name        string          `json:"name"`
+	Enabled     bool            `json:"enabled"`
+	Action      string          `json:"action"`    // ACCEPT, DROP, REJECT
+	IPVersion   string          `json:"ipVersion"` // IPV4, IPV6, IPV4_AND_IPV6, MAC
+	Protocols   []string        `json:"protocols,omitempty"`
+	Source      *AclEndpointDto `json:"source,omitempty"`
+	Destination *AclEndpointDto `json:"destination,omitempty"`
+	Logging     bool            `json:"logging,omitempty"`
 }
 
 func (h *NetworkHandler) CreateAclRule(ctx context.Context, siteID string, req *AclRuleDto) (*AclRuleDto, error) {

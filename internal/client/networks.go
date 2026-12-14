@@ -3,63 +3,46 @@ package client
 import "context"
 
 type NetworkDto struct {
-	ID           string                 `json:"id,omitempty"`
-	Name         string                 `json:"name"`
-	Type         string                 `json:"type"` // GATEWAY_MANAGED, SWITCH_MANAGED, UNMANAGED
-	VlanID       *int                   `json:"vlanId,omitempty"`
-	Purpose      string                 `json:"purpose,omitempty"`
-	DHCPGuarding *NetworkDHCPGuarding   `json:"dhcpGuarding,omitempty"`
-	IPv4         *GatewayIPv4Config     `json:"ipv4,omitempty"`
-	IPv6         *NetworkIPv6Config     `json:"ipv6,omitempty"`
-	MulticastDNS *bool                  `json:"multicastDns,omitempty"`
-	NATOutbound  *WANNATOutboundConfig  `json:"natOutbound,omitempty"`
-	Metadata     map[string]interface{} `json:"metadata,omitempty"`
+	ID                    string                `json:"id,omitempty"`
+	Name                  string                `json:"name"`
+	Management            string                `json:"management,omitempty"` // GATEWAY, SWITCH, UNMANAGED
+	Enabled               *bool                 `json:"enabled,omitempty"`
+	VlanID                *int                  `json:"vlanId,omitempty"`
+	ZoneID                string                `json:"zoneId,omitempty"`
+	Default               *bool                 `json:"default,omitempty"`
+	IsolationEnabled      *bool                 `json:"isolationEnabled,omitempty"`
+	MDNSForwardingEnabled *bool                 `json:"mdnsForwardingEnabled,omitempty"`
+	InternetAccessEnabled *bool                 `json:"internetAccessEnabled,omitempty"`
+	CellularBackupEnabled *bool                 `json:"cellularBackupEnabled,omitempty"`
+	IPv4Configuration     *IPv4ConfigurationDto `json:"ipv4Configuration,omitempty"`
+	DHCPGuarding          *NetworkDHCPGuarding  `json:"dhcpGuarding,omitempty"`
+	Metadata              *MetadataDto          `json:"metadata,omitempty"`
+}
+
+type IPv4ConfigurationDto struct {
+	AutoScaleEnabled  *bool                 `json:"autoScaleEnabled,omitempty"`
+	HostIPAddress     string                `json:"hostIpAddress,omitempty"`
+	PrefixLength      *int                  `json:"prefixLength,omitempty"`
+	DHCPConfiguration *DHCPConfigurationDto `json:"dhcpConfiguration,omitempty"`
+}
+
+type DHCPConfigurationDto struct {
+	Mode                         string             `json:"mode,omitempty"` // SERVER, RELAY, NONE
+	IPAddressRange               *IPAddressRangeDto `json:"ipAddressRange,omitempty"`
+	DNSServerIPAddressesOverride []string           `json:"dnsServerIpAddressesOverride,omitempty"`
+	LeaseTimeSeconds             *int64             `json:"leaseTimeSeconds,omitempty"`
+	DomainName                   string             `json:"domainName,omitempty"`
+	PingConflictDetectionEnabled *bool              `json:"pingConflictDetectionEnabled,omitempty"`
+}
+
+type IPAddressRangeDto struct {
+	Start string `json:"start,omitempty"`
+	Stop  string `json:"stop,omitempty"`
 }
 
 type NetworkDHCPGuarding struct {
 	Enabled   bool     `json:"enabled"`
 	ServerIPs []string `json:"serverIps,omitempty"`
-}
-
-type GatewayIPv4Config struct {
-	Enabled    bool         `json:"enabled"`
-	SubnetMask string       `json:"subnetMask"`
-	DHCP       *IPv4DHCPDto `json:"dhcp"`
-}
-
-type IPv4DHCPDto struct {
-	Mode           string        `json:"mode"` // DHCP_SERVER, DHCP_RELAY, NONE
-	DNSServers     []string      `json:"dnsServers,omitempty"`
-	GatewayAddress string        `json:"gatewayAddress,omitempty"`
-	LeaseTimeSec   *int64        `json:"leaseTimeSec,omitempty"`
-	RangeStart     string        `json:"rangeStart,omitempty"`
-	RangeStop      string        `json:"rangeStop,omitempty"`
-	RelayIP        string        `json:"relayIp,omitempty"`
-	PXE            *PXEConfigDto `json:"pxe,omitempty"`
-}
-
-type PXEConfigDto struct {
-	Enabled  bool   `json:"enabled"`
-	ServerIP string `json:"serverIp,omitempty"`
-	FileName string `json:"fileName,omitempty"`
-}
-
-type NetworkIPv6Config struct {
-	Type                 string                  `json:"type"` // PREFIX_DELEGATION, NONE, STATIC
-	PrefixDelegationSize *int                    `json:"prefixDelegationSize,omitempty"`
-	RouterAdvertisement  *RouterAdvertisementDto `json:"routerAdvertisement,omitempty"`
-}
-
-type RouterAdvertisementDto struct {
-	Mode                 string   `json:"mode"` // MANAGED, STATELESS
-	DNSServers           []string `json:"dnsServers,omitempty"`
-	PreferredLifetimeSec *int     `json:"preferredLifetimeSec,omitempty"`
-	ValidLifetimeSec     *int     `json:"validLifetimeSec,omitempty"`
-}
-
-type WANNATOutboundConfig struct {
-	Mode  string `json:"mode"` // AUTO, STATIC
-	WanIP string `json:"wanIp,omitempty"`
 }
 
 func (h *NetworkHandler) CreateNetwork(ctx context.Context, siteID string, req *NetworkDto) (*NetworkDto, error) {

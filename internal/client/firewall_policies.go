@@ -5,36 +5,90 @@ import (
 )
 
 type FirewallPolicyDto struct {
-	ID              string               `json:"id,omitempty"`
-	Name            string               `json:"name"`
-	Enabled         bool                 `json:"enabled"`
-	Action          *FirewallActionDto   `json:"action"`
-	IPProtocolScope *IPProtocolScopeDto  `json:"ipProtocolScope,omitempty"`
-	Source          *FirewallEndpointDto `json:"source,omitempty"`
-	Destination     *FirewallEndpointDto `json:"destination,omitempty"`
-	Logging         bool                 `json:"logging,omitempty"`
-	Schedule        *ScheduleDto         `json:"schedule,omitempty"`
+	ID                    string               `json:"id,omitempty"`
+	Name                  string               `json:"name"`
+	Description           string               `json:"description,omitempty"`
+	Enabled               bool                 `json:"enabled"`
+	Index                 *int                 `json:"index,omitempty"`
+	Metadata              *MetadataDto         `json:"metadata,omitempty"`
+	Action                *FirewallActionDto   `json:"action"`
+	IPProtocolScope       *IPProtocolScopeDto  `json:"ipProtocolScope,omitempty"`
+	Source                *FirewallEndpointDto `json:"source,omitempty"`
+	Destination           *FirewallEndpointDto `json:"destination,omitempty"`
+	ConnectionStateFilter []string             `json:"connectionStateFilter,omitempty"`
+	LoggingEnabled        bool                 `json:"loggingEnabled"`
+	ReportFlowEnabled     *bool                `json:"reportFlowEnabled,omitempty"`
+	Schedule              *ScheduleDto         `json:"schedule,omitempty"`
 }
 
 type FirewallActionDto struct {
-	Accept *struct{} `json:"accept,omitempty"`
-	Block  *struct{} `json:"block,omitempty"`
-	Drop   *struct{} `json:"drop,omitempty"`
-	Reject *struct{} `json:"reject,omitempty"`
+	Type               string `json:"type"` // ALLOW, BLOCK, REJECT
+	AllowReturnTraffic *bool  `json:"allowReturnTraffic,omitempty"`
 }
 
 type IPProtocolScopeDto struct {
-	IPVersion string   `json:"ipVersion"`
-	Protocols []string `json:"protocols,omitempty"`
+	IPVersion      string             `json:"ipVersion"` // IPV4, IPV6, IPV4_AND_IPV6
+	ProtocolFilter *ProtocolFilterDto `json:"protocolFilter,omitempty"`
+}
+
+type ProtocolFilterDto struct {
+	Type           string        `json:"type"` // NAMED_PROTOCOL, PRESET, PROTOCOL_NUMBER
+	MatchOpposite  bool          `json:"matchOpposite,omitempty"`
+	Protocol       *NamedValueDto `json:"protocol,omitempty"`
+	Preset         *NamedValueDto `json:"preset,omitempty"`
+	ProtocolNumber *int          `json:"protocolNumber,omitempty"`
+}
+
+type NamedValueDto struct {
+	Name string `json:"name"`
 }
 
 type FirewallEndpointDto struct {
-	ZoneID      string `json:"zoneId,omitempty"`
-	NetworkID   string `json:"networkId,omitempty"`
-	Address     string `json:"address,omitempty"`
-	Port        string `json:"port,omitempty"`
-	MACAddress  string `json:"macAddress,omitempty"`
-	MatchListID string `json:"matchListId,omitempty"`
+	ZoneID        string            `json:"zoneId,omitempty"`
+	TrafficFilter *TrafficFilterDto `json:"trafficFilter,omitempty"`
+}
+
+type TrafficFilterDto struct {
+	Type              string                `json:"type"` // NETWORK, IP_ADDRESS, PORT, MAC_ADDRESS, DOMAIN, APPLICATION
+	NetworkFilter     *NetworkFilterDto     `json:"networkFilter,omitempty"`
+	IPAddressFilter   *IPAddressFilterDto   `json:"ipAddressFilter,omitempty"`
+	PortFilter        *PortFilterDto        `json:"portFilter,omitempty"`
+	MACAddressFilter  *MACAddressFilterDto  `json:"macAddressFilter,omitempty"`
+	DomainFilter      *DomainFilterDto      `json:"domainFilter,omitempty"`
+	ApplicationFilter *ApplicationFilterDto `json:"applicationFilter,omitempty"`
+}
+
+type NetworkFilterDto struct {
+	NetworkIDs    []string `json:"networkIds"`
+	MatchOpposite bool     `json:"matchOpposite,omitempty"`
+}
+
+type IPAddressFilterDto struct {
+	Type                  string                       `json:"type"`
+	MatchOpposite         bool                         `json:"matchOpposite,omitempty"`
+	TrafficMatchingListID string                       `json:"trafficMatchingListId,omitempty"`
+	Items                 []TrafficMatchingListItemDto `json:"items,omitempty"`
+}
+
+type PortFilterDto struct {
+	Type                  string                       `json:"type"`
+	MatchOpposite         bool                         `json:"matchOpposite,omitempty"`
+	TrafficMatchingListID string                       `json:"trafficMatchingListId,omitempty"`
+	Items                 []TrafficMatchingListItemDto `json:"items,omitempty"`
+}
+
+type MACAddressFilterDto struct {
+	MACAddresses  []string `json:"macAddresses"`
+	MatchOpposite bool     `json:"matchOpposite,omitempty"`
+}
+
+type DomainFilterDto struct {
+	Type    string   `json:"type,omitempty"`
+	Domains []string `json:"domains"`
+}
+
+type ApplicationFilterDto struct {
+	ApplicationIDs []int `json:"applicationIds"`
 }
 
 type ScheduleDto struct {
