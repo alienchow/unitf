@@ -66,6 +66,10 @@ func TestFirewallPolicyResource_ReadUpdate_6019(t *testing.T) {
 				http.Error(w, err.Error(), http.StatusBadRequest)
 				return
 			}
+			if req.Index != nil {
+				http.Error(w, "Unknown request body property '$.index'", http.StatusBadRequest)
+				return
+			}
 			req.ID = "pol-1"
 			if req.Index == nil {
 				req.Index = &idx
@@ -82,6 +86,10 @@ func TestFirewallPolicyResource_ReadUpdate_6019(t *testing.T) {
 			var req client.FirewallPolicyDto
 			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 				http.Error(w, err.Error(), http.StatusBadRequest)
+				return
+			}
+			if req.Index != nil {
+				http.Error(w, "Unknown request body property '$.index'", http.StatusBadRequest)
 				return
 			}
 			req.ID = "pol-1"

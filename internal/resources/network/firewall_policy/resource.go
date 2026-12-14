@@ -973,10 +973,8 @@ func (r *FirewallPolicyResource) modelToDto(ctx context.Context, model FirewallP
 	if !model.Enabled.IsNull() && !model.Enabled.IsUnknown() {
 		dto.Enabled = model.Enabled.ValueBool()
 	}
-	if !model.Index.IsNull() && !model.Index.IsUnknown() {
-		idx := int(model.Index.ValueInt64())
-		dto.Index = &idx
-	}
+	// Note: UniFi OS 6.0.19 Integration API v1 rejects $.index on POST/PUT
+	// (api.request.unknown-property); index is read-only from GET/POST/PUT responses.
 	if !model.LoggingEnabled.IsNull() && !model.LoggingEnabled.IsUnknown() {
 		dto.LoggingEnabled = model.LoggingEnabled.ValueBool()
 	}
