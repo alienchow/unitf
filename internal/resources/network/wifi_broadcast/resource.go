@@ -315,6 +315,13 @@ func (r *WifiBroadcastResource) Update(ctx context.Context, req resource.UpdateR
 		return
 	}
 
+	// Preserve UniFi OS 6.0.19 required radio flags not modeled in HCL.
+	if existing, err := r.client.GetWifiBroadcast(ctx, plan.SiteID.ValueString(), plan.ID.ValueString()); err == nil && existing != nil {
+		dto.UapsdEnabled = existing.UapsdEnabled
+		dto.Channel2gLockedTo6 = existing.Channel2gLockedTo6
+		dto.DtimPeriod2gLockedTo3 = existing.DtimPeriod2gLockedTo3
+	}
+
 	res, err := r.client.UpdateWifiBroadcast(ctx, plan.SiteID.ValueString(), plan.ID.ValueString(), dto)
 	if err != nil {
 		resp.Diagnostics.AddError("Error Updating UniFi WiFi Broadcast", err.Error())

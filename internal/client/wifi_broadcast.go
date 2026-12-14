@@ -32,6 +32,9 @@ type WifiBroadcastDto struct {
 	ClientIsolationEnabled              *bool                         `json:"clientIsolationEnabled,omitempty"`
 	MulticastToUnicastConversionEnabled *bool                         `json:"multicastToUnicastConversionEnabled,omitempty"`
 	HideName                            *bool                         `json:"hideName,omitempty"`
+	UapsdEnabled                        bool                          `json:"uapsdEnabled"`
+	Channel2gLockedTo6                  *bool                         `json:"channel2gLockedTo6,omitempty"`
+	DtimPeriod2gLockedTo3               *bool                         `json:"dtimPeriod2gLockedTo3,omitempty"`
 	BroadcastingFrequenciesGHz          []float64                     `json:"broadcastingFrequenciesGHz,omitempty"`
 	HotspotConfiguration                *WifiHotspotConfigurationDto  `json:"hotspotConfiguration,omitempty"`
 }
