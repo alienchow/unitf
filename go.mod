@@ -1,6 +1,6 @@
 module github.com/alienchow/unitf
 
-go 1.25.8
+go 1.27.5
 
 require (
 	github.com/hashicorp/terraform-plugin-framework v1.11.0

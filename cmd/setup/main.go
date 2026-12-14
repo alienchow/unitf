@@ -78,10 +78,12 @@ func runStep1GenerateImports(dir string) error {
 	providersFile := filepath.Join(dir, "providers.tf")
 	if _, err := os.Stat(providersFile); os.IsNotExist(err) {
 		providersContent := `terraform {
+  required_version = ">= 1.13.11"
+
   required_providers {
     unifi = {
       source  = "alienchow/unitf"
-      version = "0.2.4"
+      version = "~> 0.7.0"
     }
   }
 }
