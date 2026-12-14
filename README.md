@@ -3,6 +3,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Go Version](https://img.shields.io/badge/Go-1.27.5+-00ADD8?logo=go)
 ![OpenTofu](https://img.shields.io/badge/OpenTofu-1.13.11+-E0C323?logo=opentofu)
+![UniFi OS](https://img.shields.io/badge/UniFi%20OS-6.0.19+-0559C9?logo=ubiquiti)
 
 OpenTofu and Terraform provider (`terraform-plugin-framework` v6) for UniFi Network and UniFi Protect via the local UniFi OS Integration API v1 (`/proxy/network/integration/v1/` and `/proxy/protect/integration/v1/`).
 
