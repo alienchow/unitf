@@ -32,11 +32,11 @@ type IPProtocolScopeDto struct {
 }
 
 type ProtocolFilterDto struct {
-	Type           string        `json:"type"` // NAMED_PROTOCOL, PRESET, PROTOCOL_NUMBER
-	MatchOpposite  bool          `json:"matchOpposite,omitempty"`
+	Type           string         `json:"type"` // NAMED_PROTOCOL, PRESET, PROTOCOL_NUMBER
+	MatchOpposite  bool           `json:"matchOpposite"`
 	Protocol       *NamedValueDto `json:"protocol,omitempty"`
 	Preset         *NamedValueDto `json:"preset,omitempty"`
-	ProtocolNumber *int          `json:"protocolNumber,omitempty"`
+	ProtocolNumber *int           `json:"protocolNumber,omitempty"`
 }
 
 type NamedValueDto struct {
@@ -60,26 +60,26 @@ type TrafficFilterDto struct {
 
 type NetworkFilterDto struct {
 	NetworkIDs    []string `json:"networkIds"`
-	MatchOpposite bool     `json:"matchOpposite,omitempty"`
+	MatchOpposite bool     `json:"matchOpposite"`
 }
 
 type IPAddressFilterDto struct {
 	Type                  string                       `json:"type"`
-	MatchOpposite         bool                         `json:"matchOpposite,omitempty"`
+	MatchOpposite         bool                         `json:"matchOpposite"`
 	TrafficMatchingListID string                       `json:"trafficMatchingListId,omitempty"`
 	Items                 []TrafficMatchingListItemDto `json:"items,omitempty"`
 }
 
 type PortFilterDto struct {
 	Type                  string                       `json:"type"`
-	MatchOpposite         bool                         `json:"matchOpposite,omitempty"`
+	MatchOpposite         bool                         `json:"matchOpposite"`
 	TrafficMatchingListID string                       `json:"trafficMatchingListId,omitempty"`
 	Items                 []TrafficMatchingListItemDto `json:"items,omitempty"`
 }
 
 type MACAddressFilterDto struct {
 	MACAddresses  []string `json:"macAddresses"`
-	MatchOpposite bool     `json:"matchOpposite,omitempty"`
+	MatchOpposite bool     `json:"matchOpposite"`
 }
 
 type DomainFilterDto struct {
